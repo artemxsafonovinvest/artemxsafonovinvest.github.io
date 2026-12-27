@@ -1017,7 +1017,7 @@ function restart(){
 
 // === TELEGRAM INTEGRATION ===
 // ВАЖНО: замените значения ниже на реальные данные вашего бота
-const TG_BOT_TOKEN = '8076400158:AAEZEyixrfjwrvkGCCntkieX_nlijiTjY2Q';  // Токен от @BotFather
+const TG_BOT_TOKEN = 'server';  // Токен от @BotFather
 const TG_CHAT_ID   = '110215784';    // Ваш chat_id (узнать у @userinfobot)
 
 let _pendingProfile = null;  // хранит профиль до показа формы
@@ -1079,10 +1079,10 @@ async function sendRiskResultToTelegram(name, tg) {
   ].join('\n');
 
   try {
-    await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+    await fetch('https://arhitektor-kapitala.online/api/form', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ chat_id: TG_CHAT_ID, text, parse_mode: 'HTML' })
+      body: JSON.stringify({ text, mode: 'HTML' })
     });
   } catch(e) {
     console.error('Telegram send error:', e);

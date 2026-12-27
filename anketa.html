@@ -836,19 +836,13 @@ async function submitForm() {
   const message = formatTelegramMessage(data);
 
   // ===== НАСТРОЙКИ TELEGRAM =====
-  const BOT_TOKEN = '8076400158:AAEZEyixrfjwrvkGCCntkieX_nlijiTjY2Q';
-  const CHAT_ID = '110215784';
   // ==============================
 
   try {
-    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    const response = await fetch('https://arhitektor-kapitala.online/api/form', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: message,
-        parse_mode: 'Markdown'
-      })
+      body: JSON.stringify({ text: message, mode: 'Markdown' })
     });
     const result = await response.json();
     if (result.ok) {
